@@ -15,6 +15,8 @@ a review flag, never remove one the LLM raised.
 
 from __future__ import annotations
 
+import logging
+
 import re
 
 from pydantic import ValidationError
@@ -365,5 +367,6 @@ def classify(text: str) -> ClassificationResult:
             return _llm_classify(text)
         except Exception:
             # Never lose a ticket because the provider is down.
+            logging.exception("LLM failed, using fallback")
             return fallback_classify(text)
     return fallback_classify(text)

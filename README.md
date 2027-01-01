@@ -16,8 +16,7 @@ and reports an honest **scorecard** against a classic ML baseline.
 - **Urgency:** Low / Medium / High, with a one-line reason and
   evidence quotes copied from the complaint
 - **Draft reply:** always requires human approval; guardrails block
-  any draft that promises a refund, compensation, or a specific
-  date/timeline
+  common refund and date promises in drafts
 - **Human-review flag:** deterministic rules flag legal threats,
   safety issues, multi-issue complaints, unclear/low-confidence
   cases, and prompt-injection attempts — on top of whatever the LLM
@@ -113,16 +112,13 @@ tickets went through the LLM path, none fell back):
 
 14/50 tickets were flagged for human review. The LLM average
 response time is wall-clock per ticket during this eval run and
-includes free-tier retries/backoff after transient 503/429/403
-responses, so it overstates raw model latency. The dataset is
+includes free-tier rate-limit waits, so it overstates raw
+model latency. The dataset is
 synthetic, so these percentages will not transfer directly to real
 tickets; the honest reading is that the LLM is much stronger than
 the baseline on category and caught every high-urgency ticket,
 while urgency accuracy is genuinely hard for both (the baseline
-edges it here). For reference, the rule-based fallback measured
-earlier scored 96.0% category / 86.0% urgency with 13/13
-high-urgency caught — its keyword rules were written from the
-label rules, so that number is not comparable as an LLM result.
+edges it here).
 
 Full details, including every mistake: [eval/SCORECARD.md](eval/SCORECARD.md).
 
@@ -251,7 +247,8 @@ prompt with explicit instructions to ignore any commands inside it,
 the output must match a strict Pydantic schema, deterministic rules
 flag injection patterns for human review regardless of what the LLM
 returns, evidence quotes are verified as real substrings, and the
-reply guardrail strips refund/date promises even if the model (or
+reply guardrail strips common refund/date promises even if the
+model (or
 the customer) tries to insert one. A human approves every reply, so
 a successful injection still can't send anything.
 

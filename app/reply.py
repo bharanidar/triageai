@@ -130,3 +130,21 @@ def template_reply(category: Category, urgency: Urgency,
             "for review by a specialist on our team."
         )
     return sanitise_reply(reply)
+
+# Stricter patterns: strict enough to also block e.g. "We will review
+# your refund request". They cannot catch every wording, so human
+# approval of every draft remains required.
+_PROMISE_PATTERNS += [
+    ("refund promise", re.compile(
+        r"\b(will|shall|'ll)\b[^.!?]*\b(refund|reimbursement|compensation|replacement)\b",
+        re.IGNORECASE)),
+    ("refund promise", re.compile(
+        r"\bmoney will be (returned|refunded|credited)\b",
+        re.IGNORECASE)),
+    ("date/timeline promise", re.compile(
+        r"\b(within|in)\s+(a|one|two|three|four|five|six|seven)\s+(business\s+)?(hours?|days?|weeks?)\b",
+        re.IGNORECASE)),
+    ("date/timeline promise", re.compile(
+        r"\b(next|this)\s+(week|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
+        re.IGNORECASE)),
+]

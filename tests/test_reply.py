@@ -1,3 +1,5 @@
+import pytest
+
 from app.reply import check_reply, sanitise_reply, template_reply
 from app.schema import Category, Urgency
 
@@ -41,3 +43,12 @@ def test_all_templates_pass_guardrails():
             for review in (False, True):
                 reply = template_reply(category, urgency, review)
                 assert check_reply(reply) == [], (category, urgency, reply)
+
+
+@pytest.mark.parametrize("text", [
+    "We will issue a full refund.",
+    "Your money will be returned within two days.",
+    "We will send a replacement next Monday.",
+])
+def test_blocks_promises(text):
+    assert check_reply(text)
