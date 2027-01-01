@@ -5,11 +5,10 @@ TriageAI reads a customer complaint, tags its **category** and
 that a **human must approve**, flags risky cases for **human review**,
 and reports an honest **scorecard** against a classic ML baseline.
 
-> **Current status:** built and measured with the rule-based fallback
-> (no LLM API key was available during the build). The LLM path is
-> fully implemented — add a key (see below) and re-run the eval to
-> get the real LLM scorecard. Fallback numbers are never presented
-> as LLM numbers.
+> **Current status:** measured with a real LLM API key on
+> 1 Jan 2027 (Gemini `gemini-3.5-flash-lite`, all 50 test tickets
+> through the LLM path). Without a key it still runs in the
+> clearly-labelled rule-based fallback mode.
 
 ## What it does
 
@@ -101,23 +100,29 @@ pressure.
 
 ## Scorecard (real, measured)
 
-On the 50 held-out test tickets (no LLM key configured, so the
-classifier column is the rule-based fallback):
+On the 50 held-out test tickets, measured 1 Jan 2027 with a real
+Gemini API key (`gemini-3.5-flash-lite`, temperature 0.1; all 50
+tickets went through the LLM path, none fell back):
 
-| Measure | Baseline (TF-IDF + logistic regression) | Rule-based fallback |
+| Measure | Baseline (TF-IDF + logistic regression) | LLM (gemini / gemini-3.5-flash-lite) |
 |---|---|---|
-| Category accuracy | 68.0% | 96.0% |
+| Category accuracy | 68.0% | 90.0% |
 | Urgency accuracy | 88.0% | 86.0% |
 | High-urgency tickets caught | 9/13 (69.2%) | 13/13 (100%) |
-| Average response time | 0.39 ms | 1.4 ms |
+| Average response time | 1.68 ms | 6272.23 ms |
 
-7/50 tickets were flagged for human review. The LLM column is
-pending an API key — these fallback numbers must not be quoted as
-LLM results. Note the fallback's keyword rules were written from
-the label rules, and the dataset is synthetic, so 96% will not
-transfer to real tickets; the honest comparison is that the
-baseline (which only sees the 100 training tickets) is much weaker
-on category, while urgency is genuinely hard for both.
+14/50 tickets were flagged for human review. The LLM average
+response time is wall-clock per ticket during this eval run and
+includes free-tier retries/backoff after transient 503/429/403
+responses, so it overstates raw model latency. The dataset is
+synthetic, so these percentages will not transfer directly to real
+tickets; the honest reading is that the LLM is much stronger than
+the baseline on category and caught every high-urgency ticket,
+while urgency accuracy is genuinely hard for both (the baseline
+edges it here). For reference, the rule-based fallback measured
+earlier scored 96.0% category / 86.0% urgency with 13/13
+high-urgency caught — its keyword rules were written from the
+label rules, so that number is not comparable as an LLM result.
 
 Full details, including every mistake: [eval/SCORECARD.md](eval/SCORECARD.md).
 
@@ -216,13 +221,10 @@ only; the 50 test tickets stay held out.
   drafts human-approved replies with refund/date-promise guardrails,
   and flags legal, safety, multi-issue and prompt-injection cases
   for human review.
-- Measured on 50 held-out synthetic tickets: rule-based fallback
-  reached 96% category accuracy and caught 13/13 high-urgency
-  tickets, vs 68% category accuracy and 9/13 high-urgency caught
-  for a TF-IDF + logistic-regression baseline. (Update this line
-  with the real LLM numbers once an API key is added and
-  `python -m eval.run_eval` is re-run — do not quote fallback
-  numbers as LLM results.)
+- Measured on 50 held-out synthetic tickets with Gemini
+  (gemini-3.5-flash-lite): 90% category accuracy and 13/13
+  high-urgency tickets caught, vs 68% category accuracy and 9/13
+  high-urgency caught for a TF-IDF + logistic-regression baseline.
 
 ## Interview questions
 
@@ -261,4 +263,6 @@ a successful injection still can't send anything.
   would catch. It exists for demo/offline use, not as the product.
 - No authentication, rate limiting, or multi-tenancy — this is a
   portfolio/demo build, not a production support system.
-- LLM scorecard is pending an API key (see status note at the top).
+- LLM numbers are from one eval run against one model
+  (gemini-3.5-flash-lite, 1 Jan 2027); provider models and free-tier
+  limits change, so re-run `python -m eval.run_eval` to refresh.

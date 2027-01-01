@@ -27,7 +27,7 @@ except Exception:  # pragma: no cover - dotenv is optional
     pass
 
 _DEFAULT_MODELS = {
-    "gemini": "gemini-2.0-flash",
+    "gemini": "gemini-3.5-flash-lite",
     "openai": "gpt-4o-mini",
 }
 

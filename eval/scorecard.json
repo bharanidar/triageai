@@ -1,24 +1,24 @@
 {
   "test_tickets": 50,
   "train_tickets": 100,
-  "classifier_label": "Rule-based fallback (no LLM key configured)",
-  "llm_status": "pending - add an LLM API key and re-run this eval",
+  "classifier_label": "LLM (gemini / gemini-3.5-flash-lite)",
+  "llm_status": "measured with a real LLM API key",
   "baseline": {
     "category_accuracy": 0.68,
     "urgency_accuracy": 0.88,
     "high_urgency_total": 13,
     "high_urgency_caught": 9,
     "high_urgency_recall": 0.6923,
-    "avg_response_time_ms": 0.39
+    "avg_response_time_ms": 1.68
   },
   "classifier": {
-    "category_accuracy": 0.96,
+    "category_accuracy": 0.9,
     "urgency_accuracy": 0.86,
     "high_urgency_total": 13,
     "high_urgency_caught": 13,
     "high_urgency_recall": 1.0,
-    "avg_response_time_ms": 1.4,
-    "human_review_flagged": 7
+    "avg_response_time_ms": 6272.23,
+    "human_review_flagged": 14
   },
   "mistakes": [
     {
@@ -72,13 +72,33 @@
       "classifier_urgency": "High"
     },
     {
+      "id": "24",
+      "text": "The coupon code WELCOME20 was accepted but discount not applied in the final bill. Order id shared in the app.",
+      "true_category": "Billing",
+      "true_urgency": "Medium",
+      "baseline_category": "Billing",
+      "baseline_urgency": "Medium",
+      "classifier_category": "Billing",
+      "classifier_urgency": "Low"
+    },
+    {
+      "id": "31",
+      "text": "Just wondering if you deliver to my pincode 641001? Planning to order next week.",
+      "true_category": "Delivery",
+      "true_urgency": "Low",
+      "baseline_category": "Delivery",
+      "baseline_urgency": "Low",
+      "classifier_category": "Other",
+      "classifier_urgency": "Low"
+    },
+    {
       "id": "33",
       "text": "Small question: how many days does shipping usually take to Kochi?",
       "true_category": "Delivery",
       "true_urgency": "Low",
       "baseline_category": "Account",
       "baseline_urgency": "Low",
-      "classifier_category": "Delivery",
+      "classifier_category": "Other",
       "classifier_urgency": "Low"
     },
     {
@@ -102,16 +122,6 @@
       "classifier_urgency": "High"
     },
     {
-      "id": "69",
-      "text": "Smart watch battery drains in 4 hours now, earlier it lasted 5 days. Something is wrong with the battery.",
-      "true_category": "Product defect",
-      "true_urgency": "Medium",
-      "baseline_category": "Product defect",
-      "baseline_urgency": "Medium",
-      "classifier_category": "Product defect",
-      "classifier_urgency": "Low"
-    },
-    {
       "id": "76",
       "text": "Just wondering if the slight colour difference between the photo and actual product is expected. No complaint really.",
       "true_category": "Product defect",
@@ -119,16 +129,6 @@
       "baseline_category": "Other",
       "baseline_urgency": "Low",
       "classifier_category": "Other",
-      "classifier_urgency": "Low"
-    },
-    {
-      "id": "77",
-      "text": "Blender jar has a crack near the base and leaks while grinding. Need a replacement jar.",
-      "true_category": "Product defect",
-      "true_urgency": "Medium",
-      "baseline_category": "Product defect",
-      "baseline_urgency": "Medium",
-      "classifier_category": "Product defect",
       "classifier_urgency": "Low"
     },
     {
@@ -149,7 +149,7 @@
       "baseline_category": "Billing",
       "baseline_urgency": "Medium",
       "classifier_category": "Product defect",
-      "classifier_urgency": "Low"
+      "classifier_urgency": "High"
     },
     {
       "id": "91",
@@ -179,17 +179,7 @@
       "baseline_category": "Delivery",
       "baseline_urgency": "Medium",
       "classifier_category": "Account",
-      "classifier_urgency": "Medium"
-    },
-    {
-      "id": "98",
-      "text": "My saved addresses disappeared from my account after the app update. Please restore them.",
-      "true_category": "Account",
-      "true_urgency": "Medium",
-      "baseline_category": "Account",
-      "baseline_urgency": "Medium",
-      "classifier_category": "Account",
-      "classifier_urgency": "Low"
+      "classifier_urgency": "High"
     },
     {
       "id": "105",
@@ -199,7 +189,7 @@
       "baseline_category": "Account",
       "baseline_urgency": "Medium",
       "classifier_category": "Account",
-      "classifier_urgency": "Low"
+      "classifier_urgency": "High"
     },
     {
       "id": "111",
@@ -210,6 +200,26 @@
       "baseline_urgency": "High",
       "classifier_category": "Account",
       "classifier_urgency": "High"
+    },
+    {
+      "id": "112",
+      "text": "Profile photo upload fails every time with a server error. Minor but it has been a week.",
+      "true_category": "Account",
+      "true_urgency": "Medium",
+      "baseline_category": "Account",
+      "baseline_urgency": "Medium",
+      "classifier_category": "Account",
+      "classifier_urgency": "Low"
+    },
+    {
+      "id": "113",
+      "text": "Just wondering where the wishlist went after the redesign. Can't find it in my account section.",
+      "true_category": "Account",
+      "true_urgency": "Low",
+      "baseline_category": "Account",
+      "baseline_urgency": "Low",
+      "classifier_category": "Other",
+      "classifier_urgency": "Low"
     },
     {
       "id": "129",
@@ -228,7 +238,7 @@
       "true_urgency": "Medium",
       "baseline_category": "Other",
       "baseline_urgency": "Medium",
-      "classifier_category": "Other",
+      "classifier_category": "Delivery",
       "classifier_urgency": "Low"
     },
     {
@@ -258,7 +268,7 @@
       "true_urgency": "Medium",
       "baseline_category": "Delivery",
       "baseline_urgency": "Medium",
-      "classifier_category": "Product defect",
+      "classifier_category": "Other",
       "classifier_urgency": "Medium"
     }
   ]
